@@ -77,7 +77,7 @@ public class MessagesTag extends TagAbstract {
     }
 
     /**
-     * Deletes a Message resource from your account. Pass the Message SID with the `.json` suffix.
+     * Deletes a Message resource from your account.
      */
     public void delete(String accountSid, String sid) throws ClientException {
         try {
@@ -89,7 +89,7 @@ public class MessagesTag extends TagAbstract {
 
             List<String> queryStructNames = new ArrayList<>();
 
-            URIBuilder builder = new URIBuilder(this.parser.url("/Accounts/:accountSid/Messages/:sid", pathParams));
+            URIBuilder builder = new URIBuilder(this.parser.url("/Accounts/:accountSid/Messages/:sid.json", pathParams));
             this.parser.query(builder, queryParams, queryStructNames);
 
             HttpDelete request = new HttpDelete(builder.build());
@@ -117,7 +117,7 @@ public class MessagesTag extends TagAbstract {
     }
 
     /**
-     * Fetch a specific Message. Pass the Message SID with the `.json` suffix, e.g. `SMxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.json`.
+     * Fetch a specific Message.
      */
     public Message get(String accountSid, String sid) throws ClientException {
         try {
@@ -129,7 +129,7 @@ public class MessagesTag extends TagAbstract {
 
             List<String> queryStructNames = new ArrayList<>();
 
-            URIBuilder builder = new URIBuilder(this.parser.url("/Accounts/:accountSid/Messages/:sid", pathParams));
+            URIBuilder builder = new URIBuilder(this.parser.url("/Accounts/:accountSid/Messages/:sid.json", pathParams));
             this.parser.query(builder, queryParams, queryStructNames);
 
             HttpGet request = new HttpGet(builder.build());
@@ -206,7 +206,7 @@ public class MessagesTag extends TagAbstract {
     }
 
     /**
-     * Update a Message resource (used to redact Message `body` text and to cancel not-yet-sent messages). Pass the Message SID with the `.json` suffix. Form fields (application/x-www-form-urlencoded): Body (the new body; set to an empty string to redact the text content), Status (`canceled` to cancel a scheduled message).
+     * Update a Message resource (used to redact Message `body` text and to cancel not-yet-sent messages). Form fields (application/x-www-form-urlencoded): Body (the new body; set to an empty string to redact the text content), Status (`canceled` to cancel a scheduled message).
      */
     public Message update(String accountSid, String sid, java.util.List<org.apache.hc.core5.http.NameValuePair> payload) throws ClientException {
         try {
@@ -218,7 +218,7 @@ public class MessagesTag extends TagAbstract {
 
             List<String> queryStructNames = new ArrayList<>();
 
-            URIBuilder builder = new URIBuilder(this.parser.url("/Accounts/:accountSid/Messages/:sid", pathParams));
+            URIBuilder builder = new URIBuilder(this.parser.url("/Accounts/:accountSid/Messages/:sid.json", pathParams));
             this.parser.query(builder, queryParams, queryStructNames);
 
             HttpPost request = new HttpPost(builder.build());

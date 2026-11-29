@@ -34,7 +34,7 @@ public class MediaTag extends TagAbstract {
 
 
     /**
-     * Delete the Media resource. Pass the Media SID with the `.json` suffix.
+     * Delete the Media resource.
      */
     public void delete(String accountSid, String messageSid, String sid) throws ClientException {
         try {
@@ -47,7 +47,7 @@ public class MediaTag extends TagAbstract {
 
             List<String> queryStructNames = new ArrayList<>();
 
-            URIBuilder builder = new URIBuilder(this.parser.url("/Accounts/:accountSid/Messages/:messageSid/Media/:sid", pathParams));
+            URIBuilder builder = new URIBuilder(this.parser.url("/Accounts/:accountSid/Messages/:messageSid/Media/:sid.json", pathParams));
             this.parser.query(builder, queryParams, queryStructNames);
 
             HttpDelete request = new HttpDelete(builder.build());
@@ -75,7 +75,7 @@ public class MediaTag extends TagAbstract {
     }
 
     /**
-     * Fetch a single Media resource associated with a specific Message resource. Pass the Media SID with the `.json` suffix, e.g. `MExxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.json`.
+     * Fetch a single Media resource associated with a specific Message resource.
      */
     public Media get(String accountSid, String messageSid, String sid) throws ClientException {
         try {
@@ -88,7 +88,7 @@ public class MediaTag extends TagAbstract {
 
             List<String> queryStructNames = new ArrayList<>();
 
-            URIBuilder builder = new URIBuilder(this.parser.url("/Accounts/:accountSid/Messages/:messageSid/Media/:sid", pathParams));
+            URIBuilder builder = new URIBuilder(this.parser.url("/Accounts/:accountSid/Messages/:messageSid/Media/:sid.json", pathParams));
             this.parser.query(builder, queryParams, queryStructNames);
 
             HttpGet request = new HttpGet(builder.build());
