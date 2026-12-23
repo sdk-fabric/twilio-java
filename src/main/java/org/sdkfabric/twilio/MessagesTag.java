@@ -32,7 +32,6 @@ public class MessagesTag extends TagAbstract {
         super(httpClient, objectMapper, parser);
     }
 
-
     /**
      * Send a message (SMS, MMS, WhatsApp or other channel). Use `whatsapp:+E164` addresses in To/From for WhatsApp. Form fields (application/x-www-form-urlencoded): To (required, E.164 number or channel address e.g. `whatsapp:+15552229999`), From (Twilio sender: E.164 number, alphanumeric sender ID, short code or channel address e.g. `whatsapp:+15554449999`; may be omitted when MessagingServiceSid is set), MessagingServiceSid (MG..., required if From is omitted), Body (text up to 1,600 characters; one of Body, MediaUrl or ContentSid is required), MediaUrl (media URL, repeat up to 10 times), ContentSid (HX... Content Template SID, used for WhatsApp templates), ContentVariables (JSON string of template variable substitutions, requires ContentSid), StatusCallback (URL for status callback requests), ApplicationSid, ValidityPeriod (1-36000 seconds), ScheduleType (`fixed`, with SendAt and a Messaging Service), SendAt (ISO 8601 time to send), SendAsMms, ShortenUrls, SmartEncoded, PersistentAction (WhatsApp location actions), ProvideFeedback, Attempt, ContentRetention (`retain`/`discard`), AddressRetention (`retain`/`obfuscate`), RiskCheck (`enable`/`disable`), MessageIntent, FallbackFrom, TrafficType (`free`).
      */
@@ -49,20 +48,19 @@ public class MessagesTag extends TagAbstract {
             this.parser.query(builder, queryParams, queryStructNames);
 
             HttpPost request = new HttpPost(builder.build());
-            request.setEntity(new UrlEncodedFormEntity(payload));
+            request.setEntity(new UrlEncodedFormEntity(payload, StandardCharsets.UTF_8));
 
-            request.setHeader("Content-Type", "application/x-www-form-urlencoded");
 
             return this.httpClient.execute(request, response -> {
                 if (response.getCode() >= 200 && response.getCode() <= 299) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<Message>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<Message>(){});
 
                     return data;
                 }
 
                 var statusCode = response.getCode();
                 if (statusCode >= 0 && statusCode <= 999) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<Error>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<Error>(){});
 
                     throw new ErrorException(data);
                 }
@@ -102,7 +100,7 @@ public class MessagesTag extends TagAbstract {
 
                 var statusCode = response.getCode();
                 if (statusCode >= 0 && statusCode <= 999) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<Error>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<Error>(){});
 
                     throw new ErrorException(data);
                 }
@@ -137,14 +135,14 @@ public class MessagesTag extends TagAbstract {
 
             return this.httpClient.execute(request, response -> {
                 if (response.getCode() >= 200 && response.getCode() <= 299) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<Message>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<Message>(){});
 
                     return data;
                 }
 
                 var statusCode = response.getCode();
                 if (statusCode >= 0 && statusCode <= 999) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<Error>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<Error>(){});
 
                     throw new ErrorException(data);
                 }
@@ -184,14 +182,14 @@ public class MessagesTag extends TagAbstract {
 
             return this.httpClient.execute(request, response -> {
                 if (response.getCode() >= 200 && response.getCode() <= 299) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<MessageCollection>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<MessageCollection>(){});
 
                     return data;
                 }
 
                 var statusCode = response.getCode();
                 if (statusCode >= 0 && statusCode <= 999) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<Error>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<Error>(){});
 
                     throw new ErrorException(data);
                 }
@@ -222,20 +220,19 @@ public class MessagesTag extends TagAbstract {
             this.parser.query(builder, queryParams, queryStructNames);
 
             HttpPost request = new HttpPost(builder.build());
-            request.setEntity(new UrlEncodedFormEntity(payload));
+            request.setEntity(new UrlEncodedFormEntity(payload, StandardCharsets.UTF_8));
 
-            request.setHeader("Content-Type", "application/x-www-form-urlencoded");
 
             return this.httpClient.execute(request, response -> {
                 if (response.getCode() >= 200 && response.getCode() <= 299) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<Message>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<Message>(){});
 
                     return data;
                 }
 
                 var statusCode = response.getCode();
                 if (statusCode >= 0 && statusCode <= 999) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<Error>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<Error>(){});
 
                     throw new ErrorException(data);
                 }

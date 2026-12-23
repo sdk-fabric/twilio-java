@@ -32,7 +32,6 @@ public class MediaTag extends TagAbstract {
         super(httpClient, objectMapper, parser);
     }
 
-
     /**
      * Delete the Media resource.
      */
@@ -60,7 +59,7 @@ public class MediaTag extends TagAbstract {
 
                 var statusCode = response.getCode();
                 if (statusCode >= 0 && statusCode <= 999) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<Error>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<Error>(){});
 
                     throw new ErrorException(data);
                 }
@@ -96,14 +95,14 @@ public class MediaTag extends TagAbstract {
 
             return this.httpClient.execute(request, response -> {
                 if (response.getCode() >= 200 && response.getCode() <= 299) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<Media>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<Media>(){});
 
                     return data;
                 }
 
                 var statusCode = response.getCode();
                 if (statusCode >= 0 && statusCode <= 999) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<Error>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<Error>(){});
 
                     throw new ErrorException(data);
                 }
@@ -142,14 +141,14 @@ public class MediaTag extends TagAbstract {
 
             return this.httpClient.execute(request, response -> {
                 if (response.getCode() >= 200 && response.getCode() <= 299) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<MediaCollection>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<MediaCollection>(){});
 
                     return data;
                 }
 
                 var statusCode = response.getCode();
                 if (statusCode >= 0 && statusCode <= 999) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<Error>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<Error>(){});
 
                     throw new ErrorException(data);
                 }
